@@ -1,0 +1,16 @@
+# Puts what is in files/ on the page as a release, with the number in number.txt.
+name: release
+on:
+  push:
+    branches: [main]
+    paths: [number.txt]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: gh release create "n$(cat number.txt)" files/*.bin --title "$(cat number.txt)" --notes "" --latest --target "$GITHUB_SHA"
+        env:
+          GH_TOKEN: ${{ github.token }}
